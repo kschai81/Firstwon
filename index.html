@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Firstwon Local Events</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Local event finder</p>
+          <h1>Find events happening around you.</h1>
+          <p class="hero-text">
+            Browse nearby concerts, markets, workshops, wellness meetups, and
+            family-friendly activities. Use your location or search by city.
+          </p>
+        </div>
+        <aside class="hero-card" aria-label="How it works">
+          <strong>Discover what is nearby</strong>
+          <p>
+            Filter a starter list of events by distance, category, and keyword.
+            Share your browser location to sort events around you.
+          </p>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="Event filters">
+        <label>
+          <span class="sr-only">Search events</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search events, venues, or cities"
+            autocomplete="off"
+          >
+        </label>
+        <label>
+          <span class="sr-only">Category</span>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+          </select>
+        </label>
+        <label>
+          <span class="sr-only">Radius</span>
+          <select id="radiusInput">
+            <option value="5">Within 5 miles</option>
+            <option value="15" selected>Within 15 miles</option>
+            <option value="30">Within 30 miles</option>
+            <option value="100">Within 100 miles</option>
+          </select>
+        </label>
+        <button id="useLocationButton" type="button">Use my location</button>
+        <button class="secondary" id="resetButton" type="button">Reset</button>
+      </section>
+      <p class="status" id="statusText" role="status" aria-live="polite"></p>
+      <p class="status">
+        <strong id="countText">0 events found</strong>
+        <span aria-hidden="true"> - </span>
+        Radius: <span id="radiusValue">15</span> miles
+      </p>
+
+      <section class="events-section" id="events">
+        <div class="empty-state" id="emptyState" hidden>
+          No events match these filters yet. Try a larger radius or a different search.
+        </div>
+        <div class="event-grid" id="eventsGrid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
